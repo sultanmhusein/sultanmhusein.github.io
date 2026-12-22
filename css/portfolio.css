@@ -1,0 +1,337 @@
+:root {
+  --ink: #20261f;
+  --paper: #fbfaf5;
+  --muted: #54594f;
+  --rule: #d2d3c9;
+  --accent: #165647;
+}
+:root.dark {
+  --ink: #f4f1e8;
+  --paper: #161c19;
+  --muted: #b7c1b9;
+  --rule: #414d47;
+  --accent: #9edac1;
+}
+html body,
+html.dark body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  width: min(1160px, 90%);
+}
+nav,
+section,
+footer {
+  border-color: var(--rule);
+}
+nav {
+  height: 78px;
+}
+.logo,
+header h1,
+section h2,
+.grid h3 {
+  font:
+    500 46px/1.06 Fraunces,
+    Georgia,
+    serif;
+  letter-spacing: -0.044em;
+}
+.logo {
+  font-size: 36px;
+  font-style: italic;
+}
+nav a,
+.actions a {
+  font-weight: 600;
+}
+.talk,
+.button,
+.button:hover,
+.talk:hover,
+html.dark .talk {
+  color: var(--ink);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  transform: none;
+}
+.talk,
+.actions a {
+  border-bottom: 1px solid;
+  padding-block: 4px;
+}
+header {
+  padding: 46px 0 50px;
+}
+header > div {
+  flex: 1;
+}
+header img {
+  width: 33%;
+  max-width: 370px;
+}
+header h1 {
+  font-size: clamp(56px, 7.2vw, 96px);
+  line-height: 0.98;
+  margin: 18px 0;
+}
+header b {
+  font-weight: 500;
+}
+header em,
+.logo span,
+.location,
+.stores a,
+.grid .meta {
+  color: var(--accent);
+}
+header h2 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.intro {
+  font-size: 18px;
+  margin: 10px 0 20px;
+  color: var(--muted);
+}
+.location,
+.grid .meta,
+.count {
+  font: 500 12px/1.5 "DM Sans";
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.filters:not([hidden]) {
+  gap: 4px 24px;
+  margin: 16px 0 0;
+}
+.filters button,
+.filters button:hover,
+.filters [aria-pressed="true"],
+.filters [aria-pressed="true"]:hover,
+html.dark .filters button:not([aria-pressed="true"]) {
+  font: 500 16px "DM Sans";
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+}
+.filters [aria-pressed="true"],
+.filters [aria-pressed="true"]:hover,
+.filters button:hover {
+  box-shadow: inset 0 -3px var(--accent);
+  color: var(--accent);
+}
+.grid article:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 39%;
+  gap: 22px 6%;
+  padding: 48px 0;
+  border-top: 1px solid var(--rule);
+  align-items: center;
+}
+.grid .project-info {
+  align-self: end;
+  color: var(--ink);
+  font-weight: 400;
+}
+.grid .meta {
+  margin: 0 0 12px;
+}
+.grid h3 {
+  font-size: clamp(32px, 4vw, 52px);
+  margin-bottom: 16px;
+}
+.grid p {
+  color: var(--muted);
+  max-width: 52ch;
+}
+.grid .count {
+  margin-top: 24px;
+}
+.grid article:nth-child(n) .demo,
+html.dark .grid article .demo {
+  grid-area: 1/2/3/3;
+  margin: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+}
+.demo .stage {
+  height: clamp(370px, 52svh, 480px);
+  margin: 0 0 20px;
+}
+.demo.tablet .stage {
+  height: clamp(180px, 22vw, 282px);
+}
+.controls button {
+  border: 1px solid var(--rule);
+  background: transparent;
+}
+.dark .demo .controls button:not([aria-pressed="true"], .expand),
+.demo .expand {
+  color: var(--accent);
+}
+.grid article:nth-child(n) .screens {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-self: start;
+  background: none;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 5px;
+  border-radius: 0;
+  overflow: visible;
+}
+.grid article:nth-child(n) .screens.agent {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid article:nth-child(n) .screens a {
+  min-width: 0;
+  max-width: none;
+  font: 500 12px/1.2 "DM Sans";
+  color: var(--muted);
+  text-align: left;
+}
+.screens img {
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  margin-bottom: 6px;
+}
+.screens a:hover img {
+  box-shadow: 0 5px 14px #1727211f;
+}
+@media (max-width: 800px) {
+  header {
+    flex-direction: row;
+    position: relative;
+    padding: 35px 0;
+  }
+  header h1 {
+    font-size: 8.4vw;
+  }
+  header img {
+    position: absolute;
+    width: 31%;
+    right: 0;
+    top: 42px;
+  }
+  .intro {
+    font-size: 16px;
+  }
+  .grid article:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 32px 0;
+  }
+  .grid .project-info {
+    align-self: auto;
+  }
+  .grid article:nth-child(n) .screens {
+    align-self: stretch;
+    gap: 10px;
+  }
+  .grid article:nth-child(n) .screens:not(.agent) {
+    grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  }
+  .grid .count {
+    margin-top: 12px;
+  }
+  .demo.tablet .stage {
+    height: 55vw;
+  }
+  .filters:not([hidden]) {
+    gap: 0 16px;
+  }
+  .filters button {
+    font-size: 14px;
+  }
+  section h2 {
+    font-size: 36px;
+  }
+}
+html.dark .grid article .project-info,
+html.dark nav .talk {
+  color: var(--ink);
+}
+html.dark .location,
+html.dark .logo span,
+html.dark .demo .expand,
+html.dark .grid article .stores {
+  color: var(--accent);
+}
+html.dark .screens a:hover,
+html.dark .stores a:hover {
+  color: var(--ink);
+}
+.grid .project-info .detail {
+  margin-top: 12px;
+}
+.grid .project-info h3 + p {
+  color: var(--ink);
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+header .portrait {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  width: clamp(235px, 26vw, 312px);
+  margin-right: 4%;
+}
+header .portrait:hover {
+  transform: none;
+}
+#personal {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  column-gap: 7%;
+}
+#personal > div:not(.grid) p {
+  font-size: 18px;
+  max-width: 65ch;
+  margin: 0 0 12px;
+}
+#personal > div:not(.grid) a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.personal .screens img {
+  aspect-ratio: 9/16;
+}
+.personal .demo .frame {
+  width: 56.25cqh;
+  border-radius: 14px;
+}
+@media (max-width: 800px) {
+  header .portrait {
+    width: 27%;
+    margin: 0;
+    top: 35px;
+  }
+  #personal {
+    display: block;
+  }
+  #personal h2 {
+    margin-bottom: 20px;
+  }
+  #personal > div:not(.grid) p {
+    font-size: 16px;
+  }
+}
+
+#personal > .grid {
+  grid-column: 1/-1;
+  margin-top: 28px;
+}
+.intro a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
